@@ -1,0 +1,114 @@
+[gd_scene load_steps=5 format=3 uid="uid://yo2glfkuxvg1"]
+
+[ext_resource type="Script" uid="uid://dspna7aungqc1" path="res://script/placement_service.gd" id="1_33cqm"]
+[ext_resource type="Script" uid="uid://b4iqv3y7tth6e" path="res://script/ui_manager.gd" id="2_dbls1"]
+[ext_resource type="Script" uid="uid://dlfnrmgy2x3qa" path="res://script/path_placement_service.gd" id="2_xwcet"]
+[ext_resource type="PackedScene" uid="uid://dtrlo4bdt154w" path="res://scene/building/training/training_building.tscn" id="5_p1ry8"]
+
+[node name="Game" type="Node2D"]
+texture_filter = 1
+
+[node name="Services" type="Node2D" parent="."]
+
+[node name="PlacementService" type="Node2D" parent="Services" node_paths=PackedStringArray("entities_node", "placement_preview_node", "path_placement_service")]
+script = ExtResource("1_33cqm")
+entities_node = NodePath("../../Map/Entities")
+placement_preview_node = NodePath("../../Map/PlacementPreview")
+path_placement_service = NodePath("../PathPlacementService")
+
+[node name="PathPlacementService" type="Node2D" parent="Services" node_paths=PackedStringArray("path_placement_line", "ui_manager")]
+script = ExtResource("2_xwcet")
+path_placement_line = NodePath("../../Map/PathPlacementLine")
+ui_manager = NodePath("../../UIManager")
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="PathPlacementLine" type="Line2D" parent="Map"]
+unique_name_in_owner = true
+width = 2.0
+
+[node name="PlacementPreview" type="Node2D" parent="Map"]
+
+[node name="Entities" type="Node2D" parent="Map"]
+
+[node name="UIManager" type="CanvasLayer" parent="." node_paths=PackedStringArray("placement_service", "path_placement_service")]
+script = ExtResource("2_dbls1")
+placement_service = NodePath("../Services/PlacementService")
+path_placement_service = NodePath("../Services/PathPlacementService")
+training_center = ExtResource("5_p1ry8")
+
+[node name="BuildingsToPlaceContainer" type="HBoxContainer" parent="UIManager"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -337.5
+offset_top = -63.0
+offset_right = 337.5
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="SupplyRouteBtn" type="Button" parent="UIManager/BuildingsToPlaceContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Supply
+Route"
+
+[node name="MineralExtractorBtn" type="Button" parent="UIManager/BuildingsToPlaceContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Mineral
+Extractor"
+
+[node name="TrainingCenterBtn" type="Button" parent="UIManager/BuildingsToPlaceContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Training
+Center"
+
+[node name="SetDestinationConfirmation" type="HBoxContainer" parent="UIManager"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -337.0
+offset_top = -133.0
+offset_right = 338.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="DestQueueLengthLbl" type="Label" parent="UIManager/SetDestinationConfirmation"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Destination queue length:
+#"
+horizontal_alignment = 1
+
+[node name="PlaceBtn" type="Button" parent="UIManager/SetDestinationConfirmation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Place"
+
+[node name="CancelBtn" type="Button" parent="UIManager/SetDestinationConfirmation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="UIManager/BuildingsToPlaceContainer/SupplyRouteBtn" to="UIManager" method="_on_supply_route_btn_pressed"]
+[connection signal="pressed" from="UIManager/BuildingsToPlaceContainer/MineralExtractorBtn" to="UIManager" method="_on_mineral_extractor_btn_pressed"]
+[connection signal="pressed" from="UIManager/BuildingsToPlaceContainer/TrainingCenterBtn" to="UIManager" method="_on_training_center_btn_pressed"]
+[connection signal="pressed" from="UIManager/SetDestinationConfirmation/PlaceBtn" to="UIManager" method="_on_place_btn_pressed"]
+[connection signal="pressed" from="UIManager/SetDestinationConfirmation/CancelBtn" to="UIManager" method="_on_cancel_btn_pressed"]

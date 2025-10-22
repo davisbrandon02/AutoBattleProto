@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtrlo4bdt154w"]
+
+[ext_resource type="PackedScene" uid="uid://xql26sa262p5" path="res://scene/building.tscn" id="1_jbpq7"]
+[ext_resource type="PackedScene" uid="uid://c106y17rhuqst" path="res://scene/unit.tscn" id="2_y7aow"]
+
+[node name="TrainingBuilding" instance=ExtResource("1_jbpq7")]
+unit_trained = ExtResource("2_y7aow")

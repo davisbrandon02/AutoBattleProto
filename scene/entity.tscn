@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://jlncdg1cuu8n"]
+
+[ext_resource type="Script" uid="uid://df7yg6xmyj05c" path="res://script/entity.gd" id="1_op3xe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_op3xe"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tyc1w"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="Entity" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_op3xe")
+entity_name = "Entity"
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = -8.0
+offset_top = -17.0
+offset_right = 8.0
+offset_bottom = -13.0
+theme_override_styles/background = SubResource("StyleBoxFlat_op3xe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tyc1w")
+value = 50.0
+show_percentage = false
